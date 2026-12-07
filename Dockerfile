@@ -9,9 +9,12 @@ ENV DEBIAN_FRONTEND=noninteractive \
     HOME=/home/container USER=container \
     IMAGE_PHP_VERSION=${PHP_VERSION}
 
+# apt-get upgrade: the base image is only refreshed every few weeks, so take Debian's security fixes for
+# the packages it ships too (zlib, PAM, ...), not just for the ones installed here.
 RUN set -eux; \
     case "$PHP_VERSION" in 8.2|8.3|8.4|8.5) ;; *) exit 1;; esac; \
     apt-get update; \
+    apt-get upgrade -y --no-install-recommends; \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg git nginx \
         unzip tar python3 certbot openssl openssh-client sshpass procps msmtp-mta; \
     test -x /usr/sbin/sendmail; \
