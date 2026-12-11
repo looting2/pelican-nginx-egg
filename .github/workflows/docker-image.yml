@@ -35,5 +35,6 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           build-args: PHP_VERSION=${{ matrix.php }}
-          tags: ghcr.io/looting2/pelican-nginx-egg:${{ matrix.php }}-latest
+          # main publishes the tags servers use; any other branch publishes a -test tag to try first.
+          tags: ghcr.io/looting2/pelican-nginx-egg:${{ matrix.php }}-${{ github.ref == 'refs/heads/main' && 'latest' || 'test' }}
           push: true

@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.source="https://github.com/looting2/pelican-nginx-egg" \
       org.opencontainers.image.licenses="MIT"
@@ -19,7 +19,7 @@ RUN set -eux; \
         unzip tar python3 certbot openssl openssh-client sshpass procps msmtp-mta; \
     test -x /usr/sbin/sendmail; \
     curl -fsSL https://packages.sury.org/php/apt.gpg -o /usr/share/keyrings/sury-php.gpg; \
-    echo "deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ bookworm main" > /etc/apt/sources.list.d/php.list; \
+    echo "deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ trixie main" > /etc/apt/sources.list.d/php.list; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         php${PHP_VERSION}-fpm php${PHP_VERSION}-cli php${PHP_VERSION}-common \
@@ -27,7 +27,7 @@ RUN set -eux; \
         php${PHP_VERSION}-curl php${PHP_VERSION}-mbstring php${PHP_VERSION}-gd \
         php${PHP_VERSION}-gmp php${PHP_VERSION}-intl php${PHP_VERSION}-ldap \
         php${PHP_VERSION}-odbc php${PHP_VERSION}-pgsql php${PHP_VERSION}-sqlite3 \
-        php${PHP_VERSION}-soap php${PHP_VERSION}-zip php${PHP_VERSION}-dev; \
+        php${PHP_VERSION}-soap php${PHP_VERSION}-zip; \
     for extension in sybase psr igbinary imagick imap mongodb msgpack pcov ps pspell \
         mailparse inotify maxminddb protobuf memcache memcached opcache; do \
         package="php${PHP_VERSION}-${extension}"; \
