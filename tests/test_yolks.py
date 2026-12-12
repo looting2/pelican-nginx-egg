@@ -35,3 +35,19 @@ class YolkImages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SlimPhpImage(unittest.TestCase):
+    def test_no_certbot_python_or_imagick(self):
+        text = (ROOT / "Dockerfile").read_text()
+        self.assertNotIn("certbot", text)
+        self.assertNotIn("python3", text)
+        self.assertNotIn(" imagick ", text)
+
+    def test_certbot_module_skips_when_certbot_is_missing(self):
+        env = dict(os.environ, CERTBOT_STATUS="1", PATH="/usr/bin:/bin")
+        if any((pathlib.Path(d) / "certbot").exists() for d in ("/usr/bin", "/bin")):
+            self.skipTest("certbot is installed here")
+        out = subprocess.run(["bash", str(ROOT / "modules" / "certbot" / "start.sh")], env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("isn't in this image", out.stdout)
