@@ -16,6 +16,7 @@ class YolkImages(unittest.TestCase):
             self.assertIn("apt-get upgrade", text)
             self.assertIn("USER container", text)
             self.assertIn("/entrypoint.sh", text)
+            self.assertIn("iputils-ping", text)  # the hub's ping monitors run ping
 
     def test_entrypoint_fills_variables_and_runs_the_command(self):
         with tempfile.TemporaryDirectory() as home:

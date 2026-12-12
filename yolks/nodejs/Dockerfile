@@ -10,7 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # The node image already has a "node" user with uid 1000; Pelican runs the server as "container" like its yolks.
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
- && apt-get install -y --no-install-recommends ca-certificates curl git iproute2 procps tini tzdata \
+ && apt-get install -y --no-install-recommends ca-certificates curl git iproute2 iputils-ping procps tini tzdata \
  && rm -rf /var/lib/apt/lists/* \
  && useradd -m -d /home/container -s /bin/bash container
 
