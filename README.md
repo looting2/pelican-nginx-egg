@@ -44,11 +44,12 @@ The egg references `ghcr.io/looting2/pelican-nginx-egg:8.2-latest` through
    installer, updater, Dockerfile label and workflow tags before publishing.
 
 Local build: `docker build --build-arg PHP_VERSION=8.4 -t pelican-nginx:8.4 .`.
-The Debian-based image installs Nginx, PHP from Sury, Composer, Certbot, Cloudflared, OpenSSH Client
+The Debian-based image installs Nginx, PHP from Sury, Composer, Cloudflared, OpenSSH Client
 and an optional ionCube loader. Optional PHP extensions are installed when Sury
 provides packages; unavailable ones are reported during build. ionCube may not yet
-support every PHP version/architecture. ImageMagick's default security policy is
-not weakened. Builds still require these third-party package/download services;
+support every PHP version/architecture. Certbot (with Python) and the Imagick extension (with ImageMagick)
+are left out on purpose: every site gets HTTPS from Cloudflare, images are handled with GD (dompdf uses Imagick
+only as an optional speed-up), and both brought in many vulnerable packages. Builds still require these third-party package/download services;
 independence from the original egg does not mean offline installation.
 
 ### Import the egg
@@ -252,7 +253,9 @@ Config changes must be reviewed and applied manually.
 
 ### SSL with Certbot
 
-To enable automatic SSL via Let's Encrypt:
+The image no longer includes Certbot: use Cloudflare (Tunnel or proxy) for HTTPS. With `CERTBOT_STATUS=1` the module
+says Certbot is missing and skips. To bring it back, add `python3 certbot` to the Dockerfile's packages and rebuild;
+then, to enable automatic SSL via Let's Encrypt:
 1. Set `CERTBOT_STATUS` to `1`.
 2. Configure `CERTBOT_EMAIL` and `CERTBOT_DOMAIN`.
 3. Follow the instructions in the server console to add the required DNS TXT record.

@@ -34,6 +34,15 @@ if ! enabled "$CERTBOT_STATUS"; then
   exit 0
 fi
 
+# The image no longer includes Certbot (or the Python it needs): every site gets HTTPS from Cloudflare, and
+# dropping them removed a stack of vulnerable packages. Say so instead of failing on a missing command.
+if ! command -v certbot >/dev/null 2>&1; then
+  header "Certbot isn't in this image"
+  echo -e "${YELLOW}[Certbot] This image doesn't include Certbot: use Cloudflare (Tunnel or proxy) for HTTPS,"
+  echo -e "or set CERTBOT_STATUS to 0. Skipping certificates.${NC}"
+  exit 0
+fi
+
 # Header
 header "Starting SSL Certificate Manager (DNS-01 Challenge)"
 

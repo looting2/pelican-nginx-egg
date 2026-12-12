@@ -16,7 +16,7 @@ RUN set -eux; \
     apt-get update; \
     apt-get upgrade -y --no-install-recommends; \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg git nginx \
-        unzip tar python3 certbot openssl openssh-client sshpass procps msmtp-mta; \
+        unzip tar openssl openssh-client sshpass procps msmtp-mta; \
     test -x /usr/sbin/sendmail; \
     curl -fsSL https://packages.sury.org/php/apt.gpg -o /usr/share/keyrings/sury-php.gpg; \
     echo "deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ trixie main" > /etc/apt/sources.list.d/php.list; \
@@ -28,7 +28,7 @@ RUN set -eux; \
         php${PHP_VERSION}-gmp php${PHP_VERSION}-intl php${PHP_VERSION}-ldap \
         php${PHP_VERSION}-odbc php${PHP_VERSION}-pgsql php${PHP_VERSION}-sqlite3 \
         php${PHP_VERSION}-soap php${PHP_VERSION}-zip; \
-    for extension in sybase psr igbinary imagick imap mongodb msgpack pcov ps pspell \
+    for extension in sybase psr igbinary imap mongodb msgpack pcov ps pspell \
         mailparse inotify maxminddb protobuf memcache memcached opcache; do \
         package="php${PHP_VERSION}-${extension}"; \
         if apt-cache show "$package" > /dev/null 2>&1; then \
