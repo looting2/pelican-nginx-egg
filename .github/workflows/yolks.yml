@@ -44,9 +44,12 @@ jobs:
         env:
           CHECK: ${{ matrix.check }}
         run: |
-          out=$(docker run --rm -e STARTUP='{{CHECK_CMD}} && echo "user=$(id -un) home=$HOME"' -e CHECK_CMD="$CHECK && git --version && curl --version | head -1" yolk-test:${{ matrix.name }})
+          # Like an egg: real commands, with a {{VARIABLE}} the image fills in from the server's settings.
+          out=$(docker run --rm -e GREETING=pelican \
+            -e STARTUP="$CHECK && git --version && curl --version | head -1 && echo \"user=\$(id -un) home=\$HOME hello={{GREETING}}\"" \
+            yolk-test:${{ matrix.name }})
           echo "$out"
-          grep -q "user=container home=/home/container" <<<"$out"
+          grep -q "user=container home=/home/container hello=pelican" <<<"$out"
           grep -q "git version" <<<"$out"
       - uses: docker/login-action@v3.4.0
         with:
