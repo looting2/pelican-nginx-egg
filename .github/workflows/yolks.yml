@@ -46,7 +46,7 @@ jobs:
         run: |
           # Like an egg: real commands, with a {{VARIABLE}} the image fills in from the server's settings.
           out=$(docker run --rm -e GREETING=pelican \
-            -e STARTUP="$CHECK && git --version && curl --version | head -1 && echo \"user=\$(id -un) home=\$HOME hello={{GREETING}}\"" \
+            -e STARTUP="$CHECK && git --version && curl --version | head -1 && command -v ping && echo \"user=\$(id -un) home=\$HOME hello={{GREETING}}\"" \
             yolk-test:${{ matrix.name }})
           echo "$out"
           grep -q "user=container home=/home/container hello=pelican" <<<"$out"
