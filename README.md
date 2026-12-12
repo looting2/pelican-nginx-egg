@@ -271,3 +271,19 @@ Review `nginx/conf.d/default-ssl.conf.example` to configure HTTPS yourself.
 ## License
 
 [MIT License](LICENSE), including the original author's copyright and permission notice.
+
+## App images (Python and Node.js)
+
+The Pelican apps that aren't PHP sites run on images from this repo too, built from `yolks/`:
+
+| Image | Used by |
+|---|---|
+| `ghcr.io/looting2/yolks:python_3.13` | Family Hub, Home Inventory |
+| `ghcr.io/looting2/yolks:python_3.12` | UK Militia |
+| `ghcr.io/looting2/yolks:nodejs_22` | Homelab Hub |
+
+They replace Pelican's and parkervcp's yolks, which were weeks old and partly still on Debian 12. Like the PHP image
+they are Debian 13, install Debian's security fixes when built, and rebuild every Monday (`yolks.yml`). They start the
+same way as Pelican's yolks (the egg's startup command, with `{{VARIABLES}}` filled in) and run as `container`, so an
+egg only needs its Docker image changed. Each build is started once before publishing, to check Python or Node.js,
+pip or npm, git and curl work. Pushes to `claude/*` branches publish `<name>-test` tags to try on one server first.
